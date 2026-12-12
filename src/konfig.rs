@@ -59,6 +59,18 @@ pub struct Mail {
     /// Statt zu senden die Mails als .eml in diesen Ordner schreiben (Tests,
     /// lokaler Betrieb)
     pub ordner: Option<PathBuf>,
+    /// Schluss jeder Mail samt Gruss, mehrzeilig möglich; ohne Angabe
+    /// «Freundliche Grüsse» und der Name des Gläubigers
+    pub signatur: Option<String>,
+}
+
+impl Mail {
+    pub fn gruss(&self, glaeubiger: &str) -> String {
+        match self.signatur.as_deref().map(str::trim) {
+            Some(s) if !s.is_empty() => s.to_string(),
+            _ => format!("Freundliche Grüsse\n{glaeubiger}"),
+        }
+    }
 }
 
 fn sendmail() -> String {

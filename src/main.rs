@@ -256,8 +256,8 @@ async fn bestellen(State(app): State<Zustand>, Path(id): Path<String>, Form(f): 
                      Die QR-Rechnung liegt dieser Mail bei; Sie finden sie auch hier:\n{link}\n\n\
                      Bitte zahlen Sie mit dem QR-Code oder mit der Referenz. Sobald die Zahlung \
                      eingegangen ist, erhalten Sie einen Link zum Herunterladen ({} Tage gültig).\n\n\
-                     Freundliche Grüsse\n{}\n",
-                    b.name, p.titel, b.waehrung, b.betrag, b.referenz, p.gueltig_tage, app2.k.glaeubiger.name
+                     {}\n",
+                    b.name, p.titel, b.waehrung, b.betrag, b.referenz, p.gueltig_tage, app2.k.mail.gruss(&app2.k.glaeubiger.name)
                 ),
                 anhang: Some((format!("Rechnung_{}.pdf", b.id), pdf)),
             },
@@ -500,11 +500,11 @@ async fn freigeben(State(app): State<Zustand>, h: HeaderMap, Path(id): Path<i64>
                     "Guten Tag {}\n\nIhre Zahlung für «{}» ist eingegangen, vielen Dank.\n\n\
                      Hier können Sie die Dateien herunterladen:\n{link}\n\n\
                      Der Link gilt bis {}. Bitte geben Sie ihn nicht weiter.\n\n\
-                     Freundliche Grüsse\n{}\n",
+                     {}\n",
                     b.name,
                     p.titel,
                     datum(b.gueltig_bis.unwrap_or(0)),
-                    app2.k.glaeubiger.name
+                    app2.k.mail.gruss(&app2.k.glaeubiger.name)
                 ),
                 anhang: None,
             },

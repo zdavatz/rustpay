@@ -24,6 +24,7 @@ camt.053/054-Auszügen (etwa über den EBICS-Client von taxtsueri).
 ```bash
 cargo build --release
 cargo test --release            # u.a. ganzer Ablauf Bestellung → Freigabe → Download
+                                # (zwei Tests brauchen Arial am macOS-Pfad, auf Linux schlagen sie fehl)
 cp kasse.toml.beispiel kasse.toml   # ausfüllen
 ./target/release/rustpay --konfig kasse.toml --pruefen
 ./target/release/rustpay --konfig kasse.toml
@@ -47,6 +48,15 @@ cp kasse.toml.beispiel kasse.toml   # ausfüllen
   `ProxyPass`: die Kasse hängt hinter `doc/kasse/index.php` (PHP-Proxy, im
   Repository ganglion), `basis_url = "https://ganglion.ch/kasse/index.php"`.
   Läuft im screen `rustpay`, Betriebsordner `~/rustpay-betrieb/`.
+- Auf ganglion.ch läuft das Programm aus `~/rustpay-betrieb/bin/rustpay`, nicht
+  aus `target/`: Im Dezember 2026 war `target/` gelöscht und gcc durch ein
+  `apt-get autoremove --purge` entfernt; die Kasse lief nur noch aus dem
+  Speicher. Nach dem Bauen also dorthin kopieren und neu starten:
+  `screen -dmS rustpay ~/rustpay-betrieb/bin/rustpay --konfig ~/rustpay-betrieb/kasse.toml`.
+  Das ist auch nach einem Neustart des Servers von Hand nötig.
+- Zum Linken braucht der Build `gcc` und `libc6-dev`.
+- `signatur` unter `[mail]` ist der Schluss jeder Mail samt Gruss, mehrzeilig mit
+  `\n`. Ohne Angabe: «Freundliche Grüsse» und der Name des Gläubigers.
 - Schriften: auf Ubuntu `fonts-liberation` (Liberation Sans).
 
 ## Sicherheit

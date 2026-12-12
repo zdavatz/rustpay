@@ -27,6 +27,11 @@ Texte und Commit-Messages auf Deutsch, Schweizer Rechtschreibung (ss statt ß).
 - Freigabe ist **von Hand** (Wunsch des Benutzers, November 2026: «beginnen
   wir mal von Hand»). Der automatische Abgleich über camt kommt später; die
   SCOR-Referenz ist dafür schon da.
+- `falsche_eingaben` und `ganzer_ablauf` brauchen Arial am macOS-Pfad und
+  schlagen auf Linux fehl. Dort den Ablauf mit einer Kopie der Konfiguration
+  prüfen: eigener Port, eigenes `daten`, `[mail] ordner` gesetzt (sendet nichts).
+- Auf ganglion.ch läuft `~/rustpay-betrieb/bin/rustpay`, nicht `target/`. Vor
+  dem Neustart `kasse.sqlite` über die SQLite-Backup-Funktion sichern (WAL).
 - Mailfehler nie verschlucken, sondern melden (Lehre aus dem
   ganglion.ch-Kontaktformular).
 - Neue Abhängigkeiten müssen GPL-3.0-verträglich sein.

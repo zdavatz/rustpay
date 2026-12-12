@@ -15,6 +15,7 @@ schrift_fett = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 absender = "Muster GmbH <verkauf@example.ch>"
 kopie = "verkauf@example.ch"                # erhält jede Bestellung und Freigabe (Bcc)
 sendmail = "/usr/sbin/sendmail"
+# signatur = "Mit freundlichen Grüssen\nAnna Muster"   # Schluss jeder Mail (Vorgabe: «Freundliche Grüsse» + Gläubiger)
 # ordner = "post"                           # statt senden als .eml ablegen (Test)
 
 [glaeubiger]

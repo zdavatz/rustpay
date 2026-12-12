@@ -85,6 +85,7 @@ mod tests {
             kopie: None,
             sendmail: String::new(),
             ordner: Some(ordner.clone()),
+            signatur: None,
         };
         senden(&k, &Brief { an: "anna@example.org".into(), betreff: "Test".into(), text: "x".into(), anhang: None }).unwrap();
         let datei = std::fs::read_dir(&ordner).unwrap().next().unwrap().unwrap().path();
@@ -92,6 +93,14 @@ mod tests {
         assert!(roh.lines().any(|z| z.starts_with("Message-ID: <") && z.ends_with("@example.org>")), "{roh}");
         assert!(roh.lines().any(|z| z.starts_with("Date: ")));
         std::fs::remove_dir_all(ordner).ok();
+    }
+
+    #[test]
+    fn signatur_oder_glaeubiger() {
+        let mut k = Mail { absender: String::new(), kopie: None, sendmail: String::new(), ordner: None, signatur: None };
+        assert_eq!(k.gruss("Muster GmbH"), "Freundliche Grüsse\nMuster GmbH");
+        k.signatur = Some("Mit freundlichen Grüssen\nAnna Muster\n".into());
+        assert_eq!(k.gruss("Muster GmbH"), "Mit freundlichen Grüssen\nAnna Muster");
     }
 
     #[test]
